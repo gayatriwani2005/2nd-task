@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Project: HTML, CSS & JS</title>
+  <style>
+    /* === Global Styles === */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    /* === Navigation === */
+    nav {
+      background: #333;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      padding: 15px;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* === Layout === */
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    section {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* === Contact Form === */
+    form label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    form input, form textarea, form button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    form button {
+      background: #333;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    form button:hover {
+      background: #555;
+    }
+
+    /* === To-Do List === */
+    #taskList {
+      list-style: none;
+      padding: 0;
+    }
+
+    #taskList li {
+      background: #eee;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #taskList button {
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+
+    #taskList button:hover {
+      background: darkred;
+    }
+
+    /* === Responsive Design === */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === Navigation Bar === -->
+  <nav>
+    <div>My Mini Project</div>
+    <div>
+      <a href="#contact">Contact</a>
+      <a href="#todo">To-Do List</a>
+    </div>
+  </nav>
+
+  <!-- === Layout Container === -->
+  <div class="container">
+
+    <!-- === Contact Form Section === -->
+    <section id="contact">
+      <h2>Contact Form</h2>
+      <form id="contactForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" rows="4"></textarea>
+
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- === To-Do List Section === -->
+    <section id="todo">
+      <h2>To-Do List</h2>
+      <input type="text" id="taskInput" placeholder="Enter a new task">
+      <button onclick="addTask()">Add Task</button>
+      <ul id="taskList"></ul>
+    </section>
+
+  </div>
+
+  <!-- === JavaScript === -->
+  <script>
+    // === Form Validation ===
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      if (name === "" || email === "") {
+        alert("All fields are required!");
+        e.preventDefault();
+      } else if (!email.includes("@") || !email.includes(".")) {
+        alert("Please enter a valid email address!");
+        e.preventDefault();
+      } else {
+        alert("Form submitted successfully!");
+      }
+    });
+
+    // === To-Do List Functionality ===
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const list = document.getElementById("taskList");
+
+      if (input.value.trim() !== "") {
+        let li = document.createElement("li");
+        li.textContent = input.value;
+
+        let btn = document.createElement("button");
+        btn.textContent = "❌";
+        btn.onclick = () => li.remove();
+
+        li.appendChild(btn);
+        list.appendChild(li);
+        input.value = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
